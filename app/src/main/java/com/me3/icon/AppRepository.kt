@@ -18,8 +18,11 @@ import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParser
 import java.io.InputStream
 import java.io.OutputStream
+import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private const val PREFS_NAME = "me3_prefs"
 private const val KEY_IMPORTED = "imported_components"
@@ -216,4 +219,36 @@ private fun circleMasked(src: Bitmap): Bitmap {
     val r = size / 2f
     canvas.drawCircle(r, r, r, paint)
     return out
+}
+
+
+private const val ICON_BITMAP_SIZE = 144
+
+/**
+ * 图标包页面的图标位图缓存：在 IO 线程统一解码/渲染一次并缓存，
+ * 列表滚动时只取缓存，避免在主线程逐个 getIdentifier/getDrawable/toBitmap 造成掉帧。
+ */
+object IconPackBitmapCache {
+    private val cache = ConcurrentHashMap<String, ImageBitmap>()
+
+    fun snapshot(): Map<String, ImageBitmap> = HashMap(cache)
+
+    suspend fun preload(context: Context, packageName: String, slugs: List<String>): Map<String, ImageBitmap> =
+        withContext(Dispatchers.IO) {
+            val appContext = context.applicationContext
+            val res = appContext.resources
+            for (slug in slugs) {
+                if (cache.containsKey(slug)) continue
+                val bitmap = runCatching {
+                    val id = res.getIdentifier(slug, "drawable", packageName)
+                    if (id == 0) {
+                        null
+                    } else {
+                        res.getDrawable(id, appContext.theme)?.toBitmap(ICON_BITMAP_SIZE, ICON_BITMAP_SIZE)?.asImageBitmap()
+                    }
+                }.getOrNull()
+                if (bitmap != null) cache[slug] = bitmap
+            }
+            snapshot()
+        }
 }

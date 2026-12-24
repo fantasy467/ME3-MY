@@ -70,6 +70,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -78,7 +79,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
@@ -89,7 +89,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
@@ -128,6 +127,12 @@ private fun AppCheckScreen(onOpenIconPack: () -> Unit) {
     val searchBarState = rememberSearchBarState()
     val textFieldState = rememberTextFieldState()
     val query = textFieldState.text.toString().trim()
+
+    // 后台预热图标包位图缓存，打开图标包页面时可直接复用
+    LaunchedEffect(Unit) {
+        val slugs = resources.getStringArray(R.array.app_slugs).toList()
+        IconPackBitmapCache.preload(context.applicationContext, context.packageName, slugs)
+    }
 
     LaunchedEffect(reloadToken) {
         apps = null
@@ -889,6 +894,13 @@ private fun IconPackScreen(onBack: () -> Unit) {
         val slugs = resources.getStringArray(R.array.app_slugs)
         (0 until minOf(labels.size, slugs.size)).map { labels[it] to slugs[it] }
     }
+    val slugs = remember(entries) { entries.map { it.second } }
+    val bitmaps by produceState<Map<String, ImageBitmap>>(
+        initialValue = IconPackBitmapCache.snapshot(),
+        key1 = slugs,
+    ) {
+        value = IconPackBitmapCache.preload(context.applicationContext, context.packageName, slugs)
+    }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
@@ -928,8 +940,8 @@ private fun IconPackScreen(onBack: () -> Unit) {
                     modifier = Modifier.padding(bottom = 4.dp),
                 )
             }
-            gridItems(entries, key = { it.second }) { (label, slug) ->
-                IconPackCell(label = label, slug = slug, packageName = context.packageName)
+            gridItems(entries, key = { it.second }, contentType = { "icon" }) { (label, slug) ->
+                IconPackCell(label = label, bitmap = bitmaps[slug])
             }
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(
@@ -944,16 +956,7 @@ private fun IconPackScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun IconPackCell(label: String, slug: String, packageName: String) {
-    val context = LocalContext.current
-    val bitmap: ImageBitmap? = remember(slug) {
-        runCatching {
-            val res = context.resources
-            val id = res.getIdentifier(slug, "drawable", packageName)
-            if (id == 0) null
-            else res.getDrawable(id, context.theme)?.toBitmap(96, 96)?.asImageBitmap()
-        }.getOrNull()
-    }
+private fun IconPackCell(label: String, bitmap: ImageBitmap?) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -963,7 +966,7 @@ private fun IconPackCell(label: String, slug: String, packageName: String) {
         if (bitmap != null) {
             Image(
                 bitmap = bitmap,
-                contentDescription = label,
+                contentDescription = null,
                 modifier = Modifier.size(56.dp),
             )
         } else {
@@ -973,7 +976,7 @@ private fun IconPackCell(label: String, slug: String, packageName: String) {
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_apps),
-                    contentDescription = label,
+                    contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
