@@ -11,6 +11,7 @@ import android.graphics.Paint
 import android.graphics.Shader
 import android.os.Build
 import android.util.Xml
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import org.json.JSONArray
