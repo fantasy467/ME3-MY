@@ -38,4 +38,9 @@
     <string name="import_empty">导入失败：文件中没有可用的映射</string>
     <string name="export_unadapted_filename">ME3-MY_unadapted.zip</string>
     <string name="export_selected_filename">ME3-MY_selected.zip</string>
+    <string name="covered">已覆盖 %1$d 个应用</string>
+    <string name="hint">在桌面启动器的图标包设置里选择 ME3 MY</string>
+    <string name="icon_pack_title">图标包</string>
+    <string name="action_icon_pack">查看图标包</string>
+    <string name="action_back">返回</string>
 </resources>

@@ -38,10 +38,22 @@ fun loadInstalledApps(context: Context): List<AppItem> {
     for ((pkg, list) in grouped) {
         val first = list[0]
         val label = first.loadLabel(pm).toString()
-        val comps = list
-            .map { "${it.activityInfo.packageName}/${it.activityInfo.name}" }
-            .distinct()
-            .sorted()
+        // 桌面启动项的 activity-alias 需要解析到 targetActivity（图标包的 appfilter
+        // 通常登记的是 target activity 而不是 alias 名），alias 原名保留用于兼容匹配。
+        val primary = LinkedHashSet<String>()
+        val aliasSet = LinkedHashSet<String>()
+        for (ri in list) {
+            val ai = ri.activityInfo
+            val p = ai.packageName
+            val aliasName = fullClassName(p, ai.name)
+            if (aliasName != null) aliasSet.add("$p/$aliasName")
+            val targetName = fullClassName(p, ai.targetActivity)
+            if (targetName != null) primary.add("$p/$targetName")
+            else if (aliasName != null) primary.add("$p/$aliasName")
+        }
+        val comps = primary.sorted()
+        val aliasComps = aliasSet.filter { it !in primary }.sorted()
+        val compsFinal = comps
         val pi = try {
             pm.getPackageInfo(pkg, 0)
         } catch (e: Exception) {
@@ -66,12 +78,13 @@ fun loadInstalledApps(context: Context): List<AppItem> {
             AppItem(
                 label = label,
                 packageName = pkg,
-                components = comps,
+                components = compsFinal,
                 versionName = versionName,
                 versionCode = versionCode,
                 isWebApk = pkg.contains("webapk"),
                 firstInstallTime = firstInstallTime,
                 icon = icon,
+                aliases = aliasComps,
             )
         )
     }
@@ -96,6 +109,21 @@ fun readAppfilterStream(input: InputStream): Set<String> {
     return parseAppfilter(parser)
 }
 
+/** 把 "pkg/.Activity" 这类简写补全为 "pkg/pkg.Activity"。 */
+private fun normalizeComponent(raw: String): String {
+    val slash = raw.indexOf('/')
+    if (slash <= 0 || slash >= raw.length - 1) return raw
+    val pkg = raw.substring(0, slash)
+    val cls = raw.substring(slash + 1)
+    return if (cls.startsWith(".")) "$pkg$cls" else raw
+}
+
+/** 把 ActivityInfo 里的类名（可能是 ".Foo" 简写）补全为全限定名。 */
+private fun fullClassName(pkg: String, name: String?): String? {
+    if (name.isNullOrEmpty()) return null
+    return if (name.startsWith(".")) pkg + name else name
+}
+
 private fun parseAppfilter(parser: XmlPullParser): Set<String> {
     val set = HashSet<String>()
     var event = parser.eventType
@@ -103,7 +131,7 @@ private fun parseAppfilter(parser: XmlPullParser): Set<String> {
         if (event == XmlPullParser.START_TAG && parser.name == "item") {
             val comp = parser.getAttributeValue(null, "component")
             if (comp != null && comp.startsWith("ComponentInfo{") && comp.endsWith("}")) {
-                set.add(comp.substring("ComponentInfo{".length, comp.length - 1))
+                set.add(normalizeComponent(comp.substring("ComponentInfo{".length, comp.length - 1)))
             }
         }
         event = parser.next()
