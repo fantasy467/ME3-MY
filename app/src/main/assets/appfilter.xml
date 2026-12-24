@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <version>1</version>
+    <item component="ComponentInfo{com.me3.icon/com.me3.icon.MainActivity}" drawable="me3_my" />
     <item component="ComponentInfo{com.dsh.mobile/com.dsh.mobile.MainActivity}" drawable="aihub" />
     <item component="ComponentInfo{org.breezyweather/org.breezyweather.ui.main.MainActivity}" drawable="breezyweather" />
     <item component="ComponentInfo{com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity}" drawable="chrome_dym" />
