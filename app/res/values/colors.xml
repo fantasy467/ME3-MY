@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#ffc1e8ff</color>
+    <color name="bg1">#ffc1e8ff</color>
+    <color name="bg_blue_google">#ffc1e8ff</color>
+    <color name="bg_blue_google_dark">#ffc1e8ff</color>
+    <color name="bg_brown">#ffc1e8ff</color>
+    <color name="bg_calendar">#ffc1e8ff</color>
+    <color name="bg_fiolet">#ffc1e8ff</color>
+    <color name="bg_fiolet2">#ffc1e8ff</color>
+    <color name="bg_github">#ffc1e8ff</color>
+    <color name="bg_google_green">#ffc1e8ff</color>
+    <color name="bg_green2">#ffc1e8ff</color>
+    <color name="bg_green_light">#ffc1e8ff</color>
+    <color name="bg_light_blue">#ffc1e8ff</color>
+    <color name="bg_light_blue2">#ffc1e8ff</color>
+    <color name="bg_new_android">#ffc1e8ff</color>
+    <color name="bg_orang2">#ffc1e8ff</color>
+    <color name="bg_pink">#ffc1e8ff</color>
+    <color name="bg_pixel">#ffc1e8ff</color>
+    <color name="bg_pixel2">#ffc1e8ff</color>
+    <color name="bg_red">#ffc1e8ff</color>
+    <color name="bg_samsung_internet">#ffc1e8ff</color>
+    <color name="bg_tiles">#ffc1e8ff</color>
+    <color name="bg_tiles2">#ffc1e8ff</color>
+    <color name="bg_viper">#ffc1e8ff</color>
+    <color name="bg_yellow">#ffc1e8ff</color>
+    <color name="bg_yellow_wear">#ffc1e8ff</color>
+    <color name="bg_youtube">#ffc1e8ff</color>
+    <color name="fg_themed_icons">#ff374955</color>
+    <color name="white_bg">#ffc1e8ff</color>
+    <color name="ic_launcher_bg">#ffc1e8ff</color>
+</resources>

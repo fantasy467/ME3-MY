@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ME3 MY</string>
+    <string name="covered">已覆盖 %1$d 个应用</string>
+    <string name="hint">在桌面启动器的图标包设置里选择 ME3 MY</string>
+</resources>

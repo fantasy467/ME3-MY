@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_labels">
+        <item>AI-HUB</item>
+        <item>Breezy Weather</item>
+        <item>Chrome</item>
+        <item>Clash Meta for Android Alpha</item>
+        <item>Cobo</item>
+        <item>D4 Trade</item>
+        <item>DeepSeek</item>
+        <item>DSH Go</item>
+        <item>DTV</item>
+        <item>Duck Detector</item>
+        <item>Flyy</item>
+        <item>Gemini</item>
+        <item>GKD</item>
+        <item>Gmail</item>
+        <item>Google</item>
+        <item>Google Play 商店</item>
+        <item>Hobo</item>
+        <item>InstallerX Revived</item>
+        <item>KDE Connect</item>
+        <item>Keep 记事</item>
+        <item>KernelSU-Next</item>
+        <item>LocalSend</item>
+        <item>LongPic</item>
+        <item>MiCTS</item>
+        <item>Mika</item>
+        <item>Morphe</item>
+        <item>MT管理器</item>
+        <item>MyGesture - 全面屏手势/导航手势操作扩展</item>
+        <item>Nagram XF</item>
+        <item>NGA玩家社区</item>
+        <item>One</item>
+        <item>PiliPlus</item>
+        <item>Pix Material You Light/Dark</item>
+        <item>Pixel 天气</item>
+        <item>PXN NEXUS</item>
+        <item>QQ</item>
+        <item>See微博</item>
+        <item>Shizuku-Next</item>
+        <item>SMS Virtual</item>
+        <item>Swift Backup</item>
+        <item>Syncthing-Fork</item>
+        <item>Trove</item>
+        <item>Twitch</item>
+        <item>V2EX</item>
+        <item>Vee</item>
+        <item>Via</item>
+        <item>ViPER4Android</item>
+        <item>Voice</item>
+        <item>WorkBuddy</item>
+        <item>X</item>
+        <item>YouTube</item>
+        <item>YouTube Music</item>
+        <item>个人安全</item>
+        <item>中国农业银行</item>
+        <item>中国电信</item>
+        <item>中国联通</item>
+        <item>云端硬盘</item>
+        <item>云闪付</item>
+        <item>京东</item>
+        <item>京粉</item>
+        <item>什么值得买</item>
+        <item>信息</item>
+        <item>健身</item>
+        <item>千岛</item>
+        <item>哔哩哔哩</item>
+        <item>图标适配助手</item>
+        <item>字体粗细调节</item>
+        <item>密码</item>
+        <item>密钥认证</item>
+        <item>小黑盒</item>
+        <item>微信</item>
+        <item>拦截猫</item>
+        <item>拼多多</item>
+        <item>支付宝</item>
+        <item>日历</item>
+        <item>时钟</item>
+        <item>淘宝</item>
+        <item>炼妖壶</item>
+        <item>电话</item>
+        <item>番茄免费小说</item>
+        <item>相册</item>
+        <item>相册</item>
+        <item>相机</item>
+        <item>精校处理</item>
+        <item>翻译</item>
+        <item>计算器</item>
+        <item>设置</item>
+        <item>豆包</item>
+        <item>起点读书</item>
+        <item>身份验证器</item>
+        <item>通讯录</item>
+        <item>酷安</item>
+        <item>闲鱼</item>
+        <item>阅读</item>
+        <item>高德地图</item>
+        <item>黑阈</item>
+    </string-array>
+    <string-array name="app_slugs">
+        <item>aihub</item>
+        <item>breezyweather</item>
+        <item>chrome_dym</item>
+        <item>clash_meta</item>
+        <item>cobo</item>
+        <item>d4trade</item>
+        <item>deepseek</item>
+        <item>dshgo</item>
+        <item>dtv</item>
+        <item>duck</item>
+        <item>flyy</item>
+        <item>google_bard</item>
+        <item>gkd</item>
+        <item>gmail_dym</item>
+        <item>google_dym</item>
+        <item>playstore_dym</item>
+        <item>hobo</item>
+        <item>installerx</item>
+        <item>kde_connect</item>
+        <item>googlekeep_dym</item>
+        <item>kernelsu</item>
+        <item>localsend</item>
+        <item>longpic</item>
+        <item>micts</item>
+        <item>mika</item>
+        <item>morphe</item>
+        <item>mt_manager</item>
+        <item>mygesture</item>
+        <item>nagram_x</item>
+        <item>nga</item>
+        <item>app_unique_one</item>
+        <item>piliplus</item>
+        <item>pix_material_you_light_dark</item>
+        <item>google_weather_new</item>
+        <item>pxn</item>
+        <item>qq_dym</item>
+        <item>see</item>
+        <item>shizuku</item>
+        <item>sms_virtual</item>
+        <item>swift_backup</item>
+        <item>syncthing</item>
+        <item>trove</item>
+        <item>twitch</item>
+        <item>v2ex</item>
+        <item>vee</item>
+        <item>via_dym</item>
+        <item>viper_dym</item>
+        <item>googlevoice</item>
+        <item>workbuddy</item>
+        <item>twitter_dym</item>
+        <item>youtube_dym</item>
+        <item>youtube_music_dym</item>
+        <item>safetyhub</item>
+        <item>bankabc</item>
+        <item>ct_client</item>
+        <item>sinovatech</item>
+        <item>googledrive_dym</item>
+        <item>unionpay</item>
+        <item>mall</item>
+        <item>beijing</item>
+        <item>smzdm</item>
+        <item>messages_dym</item>
+        <item>google_fit</item>
+        <item>qiandao</item>
+        <item>bilibili</item>
+        <item>icontool</item>
+        <item>ziti</item>
+        <item>google_password</item>
+        <item>key_attestation</item>
+        <item>xiaoheihe</item>
+        <item>wechat</item>
+        <item>lanshiemao</item>
+        <item>pinduoduo</item>
+        <item>alipay</item>
+        <item>calendar_dym</item>
+        <item>clock_dym</item>
+        <item>taobao</item>
+        <item>island</item>
+        <item>phone_dym</item>
+        <item>dragon_read</item>
+        <item>gallery_dym</item>
+        <item>gphoto_dym</item>
+        <item>camera_oneplus</item>
+        <item>mojing</item>
+        <item>googletranslate_dym</item>
+        <item>calculator_dym</item>
+        <item>settings_dym</item>
+        <item>doubao</item>
+        <item>qd_reader</item>
+        <item>authenticator</item>
+        <item>contacts_dym</item>
+        <item>coolapk</item>
+        <item>idlefish</item>
+        <item>yuedu</item>
+        <item>minimap</item>
+        <item>brevent</item>
+    </string-array>
+</resources>
