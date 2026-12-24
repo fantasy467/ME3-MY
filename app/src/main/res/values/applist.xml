@@ -98,6 +98,7 @@
         <item>高德地图</item>
         <item>黑阈</item>
         <item>ME3 MY</item>
+        <item>Moonlight</item>
     </string-array>
     <string-array name="app_slugs">
         <item>aihub</item>
@@ -197,5 +198,6 @@
         <item>minimap</item>
         <item>brevent</item>
             <item>me3_my</item>
+        <item>moonlight</item>
     </string-array>
 </resources>

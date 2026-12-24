@@ -98,4 +98,5 @@
     <item component="ComponentInfo{com.legado.app.release/io.legado.app.ui.welcome.WelcomeActivity}" drawable="yuedu" />
     <item component="ComponentInfo{com.autonavi.minimap/com.autonavi.map.activity.NewMapActivity}" drawable="minimap" />
     <item component="ComponentInfo{me.piebridge.brevent/me.piebridge.brevent.ui.BreventActivity}" drawable="brevent" />
+    <item component="ComponentInfo{com.limelight/com.limelight.PcView}" drawable="moonlight" />
 </resources>
