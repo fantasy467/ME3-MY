@@ -73,6 +73,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -87,6 +88,7 @@ import java.util.Locale
 @Composable
 fun Me3App() {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -159,9 +161,9 @@ fun Me3App() {
                         context.contentResolver.openOutputStream(uri)?.use { os ->
                             exportAppsZip(context, list, adapted, os)
                         } ?: throw IllegalStateException("无法写入文件")
-                        context.getString(R.string.export_done, list.size)
+                        resources.getString(R.string.export_done, list.size)
                     } catch (e: Exception) {
-                        context.getString(R.string.export_failed, e.message ?: "")
+                        resources.getString(R.string.export_failed, e.message ?: "")
                     }
                 }
                 snackbarHostState.showSnackbar(message)
@@ -189,9 +191,9 @@ fun Me3App() {
                 }
                 if (imported != null) {
                     importedComponents = imported
-                    snackbarHostState.showSnackbar(context.getString(R.string.import_done, imported.size))
+                    snackbarHostState.showSnackbar(resources.getString(R.string.import_done, imported.size))
                 } else {
-                    snackbarHostState.showSnackbar(context.getString(R.string.import_empty))
+                    snackbarHostState.showSnackbar(resources.getString(R.string.import_empty))
                 }
             }
         }
@@ -203,7 +205,7 @@ fun Me3App() {
 
     fun startExport(list: List<AppItem>, filename: String) {
         if (list.isEmpty()) {
-            scope.launch { snackbarHostState.showSnackbar(context.getString(R.string.nothing_to_export)) }
+            scope.launch { snackbarHostState.showSnackbar(resources.getString(R.string.nothing_to_export)) }
             return
         }
         pendingExport = list
@@ -215,7 +217,7 @@ fun Me3App() {
         if (names.isEmpty()) return
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         cm.setPrimaryClip(ClipData.newPlainText("packages", names.joinToString("\n")))
-        scope.launch { snackbarHostState.showSnackbar(context.getString(R.string.copied_packages, names.size)) }
+        scope.launch { snackbarHostState.showSnackbar(resources.getString(R.string.copied_packages, names.size)) }
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -267,7 +269,7 @@ fun Me3App() {
                                 }
                                 IconButton(onClick = {
                                     val unadapted = (apps ?: emptyList()).filter { !it.isAdapted(adaptedSet) }
-                                    startExport(unadapted, context.getString(R.string.export_unadapted_filename))
+                                    startExport(unadapted, resources.getString(R.string.export_unadapted_filename))
                                 }) {
                                     Icon(
                                         painter = painterResource(R.drawable.ic_upload),
@@ -355,7 +357,7 @@ fun Me3App() {
                             Spacer(Modifier.width(8.dp))
                             FilledTonalButton(onClick = {
                                 val list = (apps ?: emptyList()).filter { it.packageName in selectedPackages }
-                                startExport(list, context.getString(R.string.export_selected_filename))
+                                startExport(list, resources.getString(R.string.export_selected_filename))
                             }) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_file_download),
