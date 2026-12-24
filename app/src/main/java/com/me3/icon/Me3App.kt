@@ -5,7 +5,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -40,6 +39,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ExpandedFullScreenSearchBar
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
@@ -326,20 +326,22 @@ fun Me3App() {
                         )
                     }
 
-                    AnimatedVisibility(
-                        visible = selectedPackages.isNotEmpty(),
+                    Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .padding(bottom = 16.dp),
-                        enter = slideInVertically(
-                            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                            initialOffsetY = { it / 2 },
-                        ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                        exit = slideOutVertically(
-                            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-                            targetOffsetY = { it / 2 },
-                        ) + fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
                     ) {
+                        androidx.compose.animation.AnimatedVisibility(
+                            visible = selectedPackages.isNotEmpty(),
+                            enter = slideInVertically(
+                                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                                initialOffsetY = { it / 2 },
+                            ) + fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                            exit = slideOutVertically(
+                                animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                                targetOffsetY = { it / 2 },
+                            ) + fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                        ) {
                         HorizontalFloatingToolbar(expanded = true) {
                             FilledTonalButton(onClick = { copySelectedPackages() }) {
                                 Icon(
@@ -363,6 +365,7 @@ fun Me3App() {
                                 Spacer(Modifier.width(6.dp))
                                 Text(stringResource(R.string.action_export_selected))
                             }
+                        }
                         }
                     }
                 }
@@ -769,6 +772,7 @@ private fun StatusChip(adapted: Boolean) {
     }
 }
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun LoadingState() {
     Box(
