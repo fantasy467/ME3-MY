@@ -32,8 +32,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (!ksPath.isNullOrEmpty()) {
                 signingConfig = signingConfigs.getByName("release")
@@ -53,6 +53,21 @@ android {
     lint {
         abortOnError = true
         checkReleaseBuilds = true
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "/META-INF/**/*.txt",
+                "/META-INF/**/*.md",
+                "/META-INF/**/*.version",
+            )
+        }
     }
 }
 
