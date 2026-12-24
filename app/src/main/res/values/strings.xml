@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ME3 MY</string>
+    <string name="search_placeholder">搜索应用名或包名</string>
+    <string name="clear_search">清除搜索</string>
+    <string name="action_import">导入</string>
+    <string name="action_export">导出</string>
+    <string name="action_info">信息</string>
+    <string name="action_select_all">全选</string>
+    <string name="action_clear_selection">清空</string>
+    <string name="action_exit_selection">退出</string>
+    <string name="action_sort">排序</string>
+    <string name="action_copy_packages">复制包名</string>
+    <string name="action_export_selected">导出选中</string>
+    <string name="selected_count">已选 %1$d</string>
+    <string name="entry_count">%1$d 个入口</string>
+    <string name="status_adapted">已适配</string>
+    <string name="status_unadapted">未适配</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_unadapted">未适配</string>
+    <string name="filter_adapted">已适配</string>
+    <string name="sort_name">按名称</string>
+    <string name="sort_status">按适配状态</string>
+    <string name="sort_install_time">按安装时间</string>
+    <string name="loading">正在读取应用列表</string>
+    <string name="empty_search">没有匹配的应用</string>
+    <string name="empty_list">没有应用</string>
+    <string name="error_title">读取应用列表失败</string>
+    <string name="retry">重试</string>
+    <string name="info_title">ME3 MY</string>
+    <string name="info_body">这是一个轻量图标包：在桌面启动器的图标包设置中选择「ME3 MY」即可应用图标。</string>
+    <string name="info_body_2">应用列表用于查看已安装应用的图标适配情况。可以搜索、筛选和排序；勾选应用后可复制包名或导出选中应用的信息与图标；顶栏「导出」会导出所有未适配的应用。</string>
+    <string name="copied_packages">已复制 %1$d 个包名</string>
+    <string name="nothing_to_export">没有可导出的应用</string>
+    <string name="export_done">已导出 %1$d 个应用</string>
+    <string name="export_failed">导出失败：%1$s</string>
+    <string name="import_done">已导入 %1$d 条映射</string>
+    <string name="import_empty">导入失败：文件中没有可用的映射</string>
+    <string name="export_unadapted_filename">ME3-MY_unadapted.zip</string>
+    <string name="export_selected_filename">ME3-MY_selected.zip</string>
+</resources>

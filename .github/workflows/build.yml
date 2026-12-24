@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       version_code:
-        description: 'versionCode（整数，必须大于仓库 manifest 里的当前值）'
+        description: 'versionCode（整数，必须大于上一次）'
         required: true
         type: string
       version_name:
         description: 'versionName'
         required: false
-        default: '1.0.0'
+        default: '1.1.0'
         type: string
       tag:
         description: 'Release tag；留空则用 c<versionCode>'
@@ -51,34 +51,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Locate Android SDK (build-tools + platform android.jar)
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
+
+      - name: Setup Android SDK
         run: |
           set -e
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
-            for d in /usr/local/lib/android/sdk /opt/android-sdk "$HOME/Android/Sdk"; do
-              [ -d "$d" ] && SDK="$d" && break
-            done
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "sdk.dir=$SDK" > local.properties
+          ls "$SDK/platforms" 2>/dev/null | tail -5 || true
+          ls "$SDK/build-tools" 2>/dev/null | tail -5 || true
+          SM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1 || true)
+          if [ -n "$SM" ]; then
+            yes | "$SM" --licenses >/dev/null 2>&1 || true
+            "$SM" "platforms;android-37" >/dev/null 2>&1 || true
           fi
-          echo "SDK=$SDK"
-          BT=$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1 || true)
-          if [ -z "$BT" ] || [ ! -x "$BT/apksigner" ] || [ ! -e "$BT/d8" -a ! -f "$BT/lib/d8.jar" ]; then
-            echo "build-tools 缺失，尝试用 sdkmanager 安装..."
-            SM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1 || true)
-            if [ -n "$SM" ]; then yes | "$SM" "build-tools;36.0.0" >/dev/null || true; fi
-            BT=$(ls -d "$SDK"/build-tools/* 2>/dev/null | sort -V | tail -1)
-          fi
-          echo "BUILD_TOOLS=$BT" >> "$GITHUB_ENV"
-          ls "$BT" | grep -E '^(zipalign|apksigner|d8)$' || true
-          JAR=$(ls "$SDK"/platforms/*/android.jar 2>/dev/null | sort -V | tail -1 || true)
-          if [ -z "$JAR" ]; then
-            echo "platform 缺失，尝试用 sdkmanager 安装..."
-            SM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1 || true)
-            if [ -n "$SM" ]; then yes | "$SM" "platforms;android-36" >/dev/null || yes | "$SM" "platforms;android-35" >/dev/null || true; fi
-            JAR=$(ls "$SDK"/platforms/*/android.jar 2>/dev/null | sort -V | tail -1 || true)
-          fi
-          echo "ANDROID_JAR=$JAR" >> "$GITHUB_ENV"
-          echo "javac=$(command -v javac)  android.jar=$JAR"
+          ls "$SDK/platforms" 2>/dev/null | tail -5 || true
 
       - name: Decode keystore
         env:
@@ -89,22 +81,26 @@ jobs:
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/ks/me3.keystore"
           ls -l "$RUNNER_TEMP/ks/me3.keystore"
 
-      - name: Build & sign APK
+      - name: Gradle assembleRelease + lintRelease
         env:
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
           KS_PATH: ${{ runner.temp }}/ks/me3.keystore
           KS_ALIAS: ${{ secrets.KS_ALIAS }}
           KS_PASS: ${{ secrets.KS_PASS }}
           KEY_PASS: ${{ secrets.KEY_PASS }}
-          VERSION_CODE: ${{ inputs.version_code }}
-          VERSION_NAME: ${{ inputs.version_name }}
+        run: gradle :app:assembleRelease :app:lintRelease --no-daemon --stacktrace
+
+      - name: Static checks
+        run: bash tools/static_checks.sh
+
+      - name: Collect APK
         run: |
           set -e
-          python3 tools/build.py \
-            --version-code "$VERSION_CODE" \
-            --version-name "$VERSION_NAME" \
-            --zipalign "$BUILD_TOOLS/zipalign" \
-            --apksigner "$BUILD_TOOLS/apksigner" \
-            --out dist
+          ls -la app/build/outputs/apk/release/
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/ME3_MY_c${{ inputs.version_code }}.apk"
+          ls -la dist
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
