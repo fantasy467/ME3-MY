@@ -60,13 +60,22 @@ android {
         includeInBundle = false
     }
 
+    androidResources {
+        localeFilters += listOf("zh-rCN")
+    }
+
     packaging {
         resources {
             excludes += setOf(
                 "/META-INF/**/*.txt",
                 "/META-INF/**/*.md",
                 "/META-INF/**/*.version",
+                "/kotlin/**",
+                "DebugProbesKt.bin",
             )
+        }
+        jniLibs {
+            excludes += setOf("lib/x86/**", "lib/x86_64/**")
         }
     }
 }
