@@ -32,6 +32,8 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.input.TextFieldState
@@ -117,7 +119,15 @@ private fun AppCheckScreen(onOpenIconPack: () -> Unit) {
     var importedComponents by remember { mutableStateOf(loadImportedComponents(context)) }
     var reloadToken by remember { mutableIntStateOf(0) }
 
-    var filter by rememberSaveable { mutableStateOf(AppFilter.ALL) }
+    var savedFilterOrdinal by rememberSaveable { mutableIntStateOf(0) }
+    val pagerState = rememberPagerState(
+        initialPage = savedFilterOrdinal.coerceIn(0, AppFilter.entries.size - 1),
+        pageCount = { AppFilter.entries.size },
+    )
+    LaunchedEffect(pagerState.currentPage) {
+        savedFilterOrdinal = pagerState.currentPage
+    }
+    val filter = AppFilter.entries[pagerState.currentPage]
     var sort by rememberSaveable { mutableStateOf(AppSort.NAME) }
     var selectedPackages by remember { mutableStateOf(setOf<String>()) }
     var showInfo by remember { mutableStateOf(false) }
@@ -152,27 +162,29 @@ private fun AppCheckScreen(onOpenIconPack: () -> Unit) {
 
     val adaptedSet = remember(builtinComponents, importedComponents) { builtinComponents + importedComponents }
 
-    val visibleApps = remember(apps, filter, sort, query, adaptedSet) {
+    val sortedApps = remember(apps, sort, query, adaptedSet) {
         val all = apps ?: emptyList()
         val q = query.lowercase(Locale.getDefault())
-        val filteredList = all.filter { app ->
-            val matchQuery = q.isEmpty() ||
+        val matched = all.filter { app ->
+            q.isEmpty() ||
                 app.label.lowercase(Locale.getDefault()).contains(q) ||
                 app.packageName.lowercase(Locale.getDefault()).contains(q)
-            val matchFilter = when (filter) {
-                AppFilter.ALL -> true
-                AppFilter.UNADAPTED -> !app.isAdapted(adaptedSet)
-                AppFilter.ADAPTED -> app.isAdapted(adaptedSet)
-            }
-            matchQuery && matchFilter
         }
         when (sort) {
-            AppSort.NAME -> filteredList.sortedBy { it.label.lowercase(Locale.getDefault()) }
-            AppSort.STATUS -> filteredList.sortedWith(
+            AppSort.NAME -> matched.sortedBy { it.label.lowercase(Locale.getDefault()) }
+            AppSort.STATUS -> matched.sortedWith(
                 compareBy<AppItem> { if (it.isAdapted(adaptedSet)) 1 else 0 }
                     .thenBy { it.label.lowercase(Locale.getDefault()) }
             )
-            AppSort.INSTALL_TIME -> filteredList.sortedByDescending { it.firstInstallTime }
+            AppSort.INSTALL_TIME -> matched.sortedByDescending { it.firstInstallTime }
+        }
+    }
+
+    val visibleApps = remember(sortedApps, filter, adaptedSet) {
+        when (filter) {
+            AppFilter.ALL -> sortedApps
+            AppFilter.UNADAPTED -> sortedApps.filter { !it.isAdapted(adaptedSet) }
+            AppFilter.ADAPTED -> sortedApps.filter { it.isAdapted(adaptedSet) }
         }
     }
 
@@ -337,7 +349,9 @@ private fun AppCheckScreen(onOpenIconPack: () -> Unit) {
 
                 FilterAndSortRow(
                     filter = filter,
-                    onFilterChange = { filter = it },
+                    onFilterChange = { target ->
+                        scope.launch { pagerState.animateScrollToPage(target.ordinal) }
+                    },
                     sort = sort,
                     onSortChange = { sort = it },
                     sortMenuExpanded = sortMenuExpanded,
@@ -352,13 +366,30 @@ private fun AppCheckScreen(onOpenIconPack: () -> Unit) {
                     when {
                         loadError != null -> ErrorState(message = loadError ?: "", onRetry = { reloadToken++ })
                         apps == null -> LoadingState()
-                        visibleApps.isEmpty() -> EmptyState()
-                        else -> AppList(
-                            apps = visibleApps,
-                            adaptedSet = adaptedSet,
-                            selectedPackages = selectedPackages,
-                            onToggle = { toggle(it) },
-                        )
+                        else -> HorizontalPager(
+                            state = pagerState,
+                            modifier = Modifier.fillMaxSize(),
+                            key = { it },
+                        ) { page ->
+                            val pageFilter = AppFilter.entries[page]
+                            val pageApps = remember(sortedApps, pageFilter, adaptedSet) {
+                                when (pageFilter) {
+                                    AppFilter.ALL -> sortedApps
+                                    AppFilter.UNADAPTED -> sortedApps.filter { !it.isAdapted(adaptedSet) }
+                                    AppFilter.ADAPTED -> sortedApps.filter { it.isAdapted(adaptedSet) }
+                                }
+                            }
+                            if (pageApps.isEmpty()) {
+                                EmptyState()
+                            } else {
+                                AppList(
+                                    apps = pageApps,
+                                    adaptedSet = adaptedSet,
+                                    selectedPackages = selectedPackages,
+                                    onToggle = { toggle(it) },
+                                )
+                            }
+                        }
                     }
 
                     Box(
