@@ -100,4 +100,5 @@
     <item drawable="brevent" />
     <item drawable="me3_my" />
     <item drawable="moonlight" />
+    <item drawable="termux" />
 </resources>

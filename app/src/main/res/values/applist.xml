@@ -99,6 +99,7 @@
         <item>黑阈</item>
         <item>ME3 MY</item>
         <item>Moonlight</item>
+        <item>Termux</item>
     </string-array>
     <string-array name="app_slugs">
         <item>aihub</item>
@@ -199,5 +200,6 @@
         <item>brevent</item>
             <item>me3_my</item>
         <item>moonlight</item>
+        <item>termux</item>
     </string-array>
 </resources>

@@ -99,4 +99,5 @@
     <item component="ComponentInfo{com.autonavi.minimap/com.autonavi.map.activity.NewMapActivity}" drawable="minimap" />
     <item component="ComponentInfo{me.piebridge.brevent/me.piebridge.brevent.ui.BreventActivity}" drawable="brevent" />
     <item component="ComponentInfo{com.limelight/com.limelight.PcView}" drawable="moonlight" />
+    <item component="ComponentInfo{com.termux/com.termux.app.TermuxActivity}" drawable="termux" />
 </resources>
