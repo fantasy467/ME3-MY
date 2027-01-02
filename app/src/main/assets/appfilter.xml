@@ -100,4 +100,6 @@
     <item component="ComponentInfo{me.piebridge.brevent/me.piebridge.brevent.ui.BreventActivity}" drawable="brevent" />
     <item component="ComponentInfo{com.limelight/com.limelight.PcView}" drawable="moonlight" />
     <item component="ComponentInfo{com.termux/com.termux.app.TermuxActivity}" drawable="termux" />
+    <item component="ComponentInfo{com.folio.android/com.folio.android.MainActivity}" drawable="folio" />
+    <item component="ComponentInfo{com.max.xiaoheihe/com.max.xiaoheihe.platform.LauncherActivity}" drawable="xiaoheihe" />
 </resources>

@@ -100,6 +100,7 @@
         <item>ME3 MY</item>
         <item>Moonlight</item>
         <item>Termux</item>
+        <item>Folio</item>
     </string-array>
     <string-array name="app_slugs">
         <item>aihub</item>
@@ -201,5 +202,6 @@
             <item>me3_my</item>
         <item>moonlight</item>
         <item>termux</item>
+        <item>folio</item>
     </string-array>
 </resources>
